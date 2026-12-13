@@ -520,8 +520,8 @@
             <button type="button" onclick="switchReportSubtab('transactions')" id="subtab-btn-transactions" class="px-4 py-2 rounded-xl text-xs font-bold bg-avocado-600 text-white transition">Riwayat Transaksi Penjualan</button>
             <button type="button" onclick="switchReportSubtab('expenses')" id="subtab-btn-expenses" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-slate-600 hover:bg-avocado-50 transition">Pengeluaran & Belanja Stok</button>
           </div>
-          <button type="button" onclick="confirmResetDemoData()" class="text-xs text-rose-600 hover:underline font-semibold flex items-center gap-1">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Data Demo Awal
+          <button onclick="confirmResetDemoData()" class="text-xs text-rose-600 hover:underline font-semibold flex items-center gap-1">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Riwayat Transaksi
           </button>
         </div>
 
@@ -1526,21 +1526,26 @@
     }
 
     function confirmResetDemoData() {
-      openConfirmModal(
-        'Reset Data Demo Awal?',
-        'Semua transaksi, pengeluaran, stok bahan, dan perubahan menu akan dikembalikan ke data awal Es Teler Qisaff.',
+      askConfirm(
+        'Reset Riwayat Transaksi?',
+        'Semua riwayat transaksi penjualan akan dihapus, sedangkan daftar menu, resep HPP, stok bahan baku, dan pengaturan toko tetap dipertahankan.',
         () => {
-          Object.values(STORAGE_KEYS).forEach((k) => {
-            try { localStorage.removeItem(k); } catch (_) {}
-          });
-          state.cart = [];
-          loadState();
-          renderAll();
-          showToast('Data demo berhasil direset ke kondisi awal.', 'info');
+          appData.transactions = [];
+          // Jika ingin pengeluaran juga ikut direset, aktifkan baris di bawah:
+          // appData.expenses = [];
+
+          cart = [];
+          saveData();
+          updateGlobalIndicators();
+          renderPosProducts();
+          renderCart();
+          if (!document.getElementById('view-reports').classList.contains('hidden')) {
+            renderReports();
+          }
+          showToast('Riwayat transaksi berhasil di-reset. Menu & stok tetap aman!');
         }
       );
     }
-
     // =========================================================================
     // HPP & STOCK AVAILABILITY ENGINE
     // =========================================================================
