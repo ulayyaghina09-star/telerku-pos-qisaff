@@ -1531,9 +1531,6 @@ function confirmResetDemoData() {
         'Semua riwayat transaksi penjualan di semua tanggal akan dihapus, sedangkan daftar menu, resep HPP, stok bahan baku, dan pengaturan toko tetap dipertahankan.',
         () => {
           appData.transactions = [];
-          // Hapus tanda // di baris bawah jika pengeluaran uji coba juga ingin ikut direset:
-          // appData.expenses = [];
-
           cart = [];
           saveData();
           updateGlobalIndicators();
@@ -1546,6 +1543,7 @@ function confirmResetDemoData() {
         }
       );
     }
+    
     // =========================================================================
     // HPP & STOCK AVAILABILITY ENGINE
     // =========================================================================
