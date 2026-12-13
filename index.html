@@ -1525,13 +1525,13 @@
       }
     }
 
-    function confirmResetDemoData() {
+function confirmResetDemoData() {
       askConfirm(
         'Reset Riwayat Transaksi?',
-        'Semua riwayat transaksi penjualan akan dihapus, sedangkan daftar menu, resep HPP, stok bahan baku, dan pengaturan toko tetap dipertahankan.',
+        'Semua riwayat transaksi penjualan di semua tanggal akan dihapus, sedangkan daftar menu, resep HPP, stok bahan baku, dan pengaturan toko tetap dipertahankan.',
         () => {
           appData.transactions = [];
-          // Jika ingin pengeluaran juga ikut direset, aktifkan baris di bawah:
+          // Hapus tanda // di baris bawah jika pengeluaran uji coba juga ingin ikut direset:
           // appData.expenses = [];
 
           cart = [];
